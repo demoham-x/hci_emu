@@ -1,0 +1,2 @@
+# Optional dependencies for the HCIEMU GUI daemon (not required for CLI/Python usage)
+websockets>=12.0

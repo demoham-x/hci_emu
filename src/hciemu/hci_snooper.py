@@ -90,6 +90,11 @@ class HCISnooper:
         self.udp_error_count = 0
         self.last_error = None
         self.last_send_time = 0  # Track last send time for spacing
+        self.packet_callback = None  # Optional observer: fn(packet_type, data, direction, timestamp)
+
+    def set_packet_callback(self, callback):
+        """Register optional live HCI packet observer (used by GUI daemon)."""
+        self.packet_callback = callback
         
     async def start(self):
         """Start snooping"""
@@ -249,6 +254,13 @@ class HCISnooper:
             # Console logging
             if self.enable_console:
                 self._log_console(packet_type, data, direction)
+
+            # Optional live UI observer callback
+            if self.packet_callback is not None:
+                try:
+                    self.packet_callback(packet_type, data, direction, timestamp)
+                except Exception:
+                    pass
                 
         except Exception as e:
             logger.error(f"Packet capture error: {e}")

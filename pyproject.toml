@@ -17,6 +17,11 @@ dependencies = [
   "pyusb>=1.2.1",
   "rich"
 ]
+
+[project.optional-dependencies]
+gui = [
+  "websockets>=12.0"
+]
 classifiers = [
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
@@ -37,6 +42,7 @@ hciemu = "hciemu.main:run_cli"
 HCI = "hciemu.main:run_cli"
 BRIDGE = "hciemu.main:run_bridge_cli"
 hciemu-gui = "hciemu.gui.main:run_gui"
+hciemu-daemon = "hciemu.daemon.server:run_daemon_cli"
 
 [tool.setuptools]
 script-files = ["HCI.bat", "BRIDGE.bat"]

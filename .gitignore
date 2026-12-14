@@ -58,3 +58,6 @@ notifications_*.csv
 htmlcov/
 .mypy_cache/
 .ruff_cache/
+
+# Rust GPUI frontend build artifacts
+ui-gpui/target/
